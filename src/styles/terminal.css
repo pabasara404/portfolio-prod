@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+body {
+    @apply bg-black text-green-400 font-mono font-medium;
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Default cursor (vertical block or underscore depending on your style) */
+.cursor {
+    display: inline-block;
+    width: 0.6ch;
+    height: 1em;
+    background-color: #22c55e;
+    vertical-align: bottom;
+    animation: blink 1s step-end infinite;
+}
+
+/* When typing, keep cursor solid (no blink) */
+.cursor.typing {
+    animation: none;
+    opacity: 1;
+}

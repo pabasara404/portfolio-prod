@@ -1,0 +1,88 @@
+{
+  "Programming Languages": [
+    "Python",
+    "Java",
+    "C (Programming Language)",
+    "JavaScript",
+    "TypeScript",
+    "PHP"
+  ],
+  "Frameworks & Libraries": [
+    "Spring Boot",
+    "FastAPI",
+    "Laravel",
+    "TensorFlow",
+    "Keras",
+    "Reinforcement Learning",
+    "Convolutional Neural Networks (CNN)"
+  ],
+  "AI & Machine Learning": [
+    "Machine Learning",
+    "Deep Learning",
+    "Natural Language Processing (NLP)",
+    "Neural Networks",
+    "Computer Vision",
+    "Long Short-term Memory (LSTM)",
+    "AI Agents",
+    "Embedded Machine Learning",
+    "TinyML"
+  ],
+  "Embedded Systems & Electronics": [
+    "Embedded Systems",
+    "Microcontrollers",
+    "ESP32",
+    "NodeMCU",
+    "Arduino",
+    "KiCAD",
+    "PLC Delta",
+    "SOLIDWORKS",
+    "Proteus",
+    "NI LabVIEW"
+  ],
+  "IoT & Communication Protocols": [
+    "Internet of Things (IoT)",
+    "MQTT",
+    "AWS IoT",
+    "MCP (Model Context Protocol)"
+  ],
+  "Automation & Control Systems": [
+    "Autonomation",
+    "Automation",
+    "PIDs",
+    "HMI Programming",
+    "Computer Numerical Control (CNC)",
+    "Vector Databases",
+    "State Machine"
+  ],
+  "Robotics & Mechatronics": [
+    "Robotics",
+    "Mechatronics",
+    "Line Camera Sensor"
+  ],
+  "Databases": [
+    "MySQL",
+    "Redis"
+  ],
+  "Web Development": [
+    "Web Applications",
+    "Web Development",
+    "Programming"
+  ],
+  "Engineering & Design": [
+    "Engineering",
+    "Project Management"
+  ],
+  "Soft Skills": [
+    "Teamwork",
+    "Problem Solving",
+    "Research",
+    "Training"
+  ],
+  "Additional Technical Skills": [
+    "Information Technology",
+    "Image Processing",
+    "Human Computer Interaction",
+    "Scratch",
+    "Troubleshooting"
+  ]
+}

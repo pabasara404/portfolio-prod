@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Bachelor of Technology - BTech, Mechatronics, Robotics, and Automation Engineering",
+    "institute": "University of Sri Jayewardenepura",
+    "duration": "Jun 2020 - Jun 2025",
+    "work_environment": "Hybrid",
+    "skills": [
+      "NI LabVIEW",
+      "Microcontrollers",
+      "Embedded Systems",
+      "Proteus",
+      "C (Programming Language)"
+    ]
+  },
+  {
+    "title": "Bachelor's Degree, Information Technology",
+    "institute": "University of Colombo School of Computing",
+    "duration": "Oct 2019 - Aug 2023",
+    "work_environment": "Hybrid",
+    "skills": [
+      "MySQL",
+      "Programming",
+      "PHP",
+      "Web Applications",
+      "Laravel",
+      "JavaScript"
+    ]
+  },
+  {
+    "title": "Secondary Education",
+    "institute": "Rathnavali Balika Vidyalaya, Gampaha",
+    "duration": "Apr 2017 - Aug 2019",
+    "work_environment": "On-site",
+    "skills": []
+  }
+]

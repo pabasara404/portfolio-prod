@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Genix AI Agent Platform",
+    "organization": "Associated with ADL",
+    "description": "Genix is an AI agent platform built using Python and FastAPI, leveraging the Model Context Protocol (MCP) and Redis for context and state management. The system includes an automated CLI bot that ingests Business Requirement Documents (BRDs) and generates production-ready code artifacts. It features an LLM proxy server, automated knowledge base training, robust error handling, and TMF-compliant Swagger integrations, significantly improving system efficiency and developer productivity.",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "MCP (Model Context Protocol)",
+      "Redis",
+      "LLM Integration",
+      "CLI Automation",
+      "Swagger / OpenAPI",
+      "System Architecture"
+    ],
+    "link": null
+  },
+  {
+    "title": "Network Management System Backend",
+    "organization": "Associated with ADL",
+    "description": "Developed and secured backend components of a Network Management System by applying vulnerability patches and implementing account lockout and security policies. The system was built using Java Spring Boot and Laravel, with a focus on improving backend reliability, security, and maintainability in a production environment.",
+    "skills": [
+      "Java Spring Boot",
+      "Laravel",
+      "Backend Security",
+      "Vulnerability Patching",
+      "Authentication & Authorization"
+    ],
+    "link": null
+  },
+  {
+    "title": "Automatic Linear Guiding System",
+    "organization": "MAS Intimates",
+    "description": "The Automatic Linear Guiding System is designed to guide fabric linearly using two arms, each controlled by stepper motors operating under a PD controller. It uses a line camera for precise tracking, solenoid push/pull mechanisms for actuation, and state machine logic for control. The system’s electronic design and layout were developed using KiCAD.",
+    "skills": ["PIDs", "State Machine", "Line Camera Sensor", "KiCAD"],
+    "link": null
+  },
+  {
+    "title": "Covid-Info-Tracker",
+    "organization": "University of Colombo School of Computing",
+    "description": "A web application built using Node.js, JavaScript, CSS, and HTML to provide real-time COVID-19 statistics via API integration. It displays infection rates, vaccination progress, and hospitalization data with a smooth and user-friendly interface.",
+    "skills": ["Node.js", "API Integration", "JavaScript", "CSS", "HTML"],
+    "link": "https://github.com/pabasara404/covid-19-api-lk"
+  },
+  {
+    "title": "Facebook-Clone",
+    "organization": "University of Colombo School of Computing",
+    "description": "A social media clone built using React, CSS, and Redux to emulate Facebook’s core features with a dynamic, component-based structure and efficient state management.",
+    "skills": ["React", "Redux", "CSS"],
+    "link": "https://github.com/pabasara404/facebook-clone"
+  },
+  {
+    "title": "Flat Seam Auto Sewing Machine",
+    "organization": "MAS Intimates",
+    "description": "An automatic guiding system for a flat seam machine integrating auto-aligning and auto-feeding mechanisms. Uses ESP32 with AccelStepper library and sensors (reflective, inductive, fiber optic, fabric). Includes a Nextion display and follows SOLID principles for scalable automation.",
+    "skills": ["Project Management", "ESP32", "HMI Programming"],
+    "link": null
+  },
+  {
+    "title": "GPA-Calculator",
+    "organization": "University of Colombo School of Computing",
+    "description": "A Java-based GPA calculator that allows users to input course grades and credits to compute GPA with an intuitive interface.",
+    "skills": ["Java", "Swing"],
+    "link": "https://github.com/pabasara404/gpa-calculator"
+  },
+  {
+    "title": "Gmail-Clone",
+    "organization": "University of Colombo School of Computing",
+    "description": "A Gmail-inspired email client built with React, CSS, Redux, and Firebase for authentication and real-time updates. It provides inbox management, message composition, and folder organization.",
+    "skills": ["React", "Redux", "Firebase", "CSS"],
+    "link": "https://github.com/pabasara404/gmail-clone-react"
+  },
+  {
+    "title": "Google-Clone",
+    "organization": "University of Colombo School of Computing",
+    "description": "A frontend project replicating Google’s design and functionality using React, CSS, and Redux. Demonstrates efficient state management and minimal UI design principles.",
+    "skills": ["React", "Redux", "CSS"],
+    "link": "https://github.com/pabasara404/google-clone"
+  },
+  {
+    "title": "Hand Gesture-Controlled Light Intensity System",
+    "organization": "University of Sri Jayewardenepura",
+    "description": "A computer vision-based system using Arduino and MediaPipe Hand Tracking to control light intensity through hand gestures. Provides real-time tracking, adjustable webcam window, and visual feedback.",
+    "skills": ["Computer Vision", "Arduino", "Image Processing", "Embedded Machine Learning", "Human Computer Interaction"],
+    "link": "https://github.com/pabasara404/light-intensity-controller-with-image-processing"
+  },
+  {
+    "title": "Line-Following-Robot-with-Obstacle-Detection",
+    "organization": "University of Sri Jayewardenepura",
+    "description": "A robot capable of following lines and avoiding obstacles autonomously using sensors and microcontroller control logic.",
+    "skills": ["Arduino", "Sensors", "Autonomous Robotics"],
+    "link": "https://github.com/pabasara404/obstacle-avoiding-line-follower"
+  },
+  {
+    "title": "LinkedIn-Clone",
+    "organization": "University of Colombo School of Computing",
+    "description": "A LinkedIn replica web app built with React, Redux, CSS, and Firebase. Supports profile creation, networking, and live updates.",
+    "skills": ["React", "Redux", "Firebase", "CSS"],
+    "link": "https://github.com/pabasara404/linkedin-clone-react"
+  },
+  {
+    "title": "Multi-Purpose-Robotic-Inspector",
+    "organization": "University of Sri Jayewardenepura",
+    "description": "A multi-functional robot combining Arduino Uno and ESP8266 for hazardous environment inspection. Features include line following, obstacle detection, temperature monitoring, and data transmission to a web server.",
+    "skills": ["Arduino", "NodeMCU", "Automation", "Robotics", "Troubleshooting"],
+    "link": "https://github.com/pabasara404/Multi-Purpose-Robotic-Inspector"
+  },
+  {
+    "title": "Music-Player",
+    "organization": "University of Colombo School of Computing",
+    "description": "A Java-based desktop application that supports playlist management, shuffle, repeat, and intuitive music playback features.",
+    "skills": ["Java", "GUI Development"],
+    "link": "https://github.com/pabasara404/media-player"
+  },
+  {
+    "title": "Ruby-On-Rails-crud",
+    "organization": "University of Colombo School of Computing",
+    "description": "A CRUD application built using Ruby on Rails for managing data with clean integration of Ruby syntax and MVC framework.",
+    "skills": ["Ruby", "Rails", "MVC"],
+    "link": "https://github.com/pabasara404/ruby-on-rails-crud"
+  },
+  {
+    "title": "Temperature-Monitoring-System",
+    "organization": "University of Sri Jayewardenepura",
+    "description": "A microcontroller-based temperature monitoring system using AtMega16 programmed in Atmel Studio. Simulated with Proteus and designed with Dip Trace.",
+    "skills": ["AtMega16", "Atmel Studio", "Proteus", "Dip Trace"],
+    "link": "https://github.com/pabasara404/Temperature-monitoring-system"
+  },
+  {
+    "title": "Uber-Clone",
+    "organization": "University of Colombo School of Computing",
+    "description": "A React Native-based mobile app replicating Uber’s core ride-booking functionalities with smooth user experience.",
+    "skills": ["React Native", "Mobile UI", "API Integration"],
+    "link": "https://github.com/pabasara404/uber-clone-react-native"
+  },
+  {
+    "title": "Weight-Converter",
+    "organization": "University of Colombo School of Computing",
+    "description": "A web app built with HTML and CSS for converting weight units between kilograms, pounds, and ounces with a clean user interface.",
+    "skills": ["HTML", "CSS", "Frontend Design"],
+    "link": "https://github.com/pabasara404/weight-convertor"
+  },
+  {
+    "title": "Wifi-Remote-Control-Robot",
+    "organization": "University of Sri Jayewardenepura",
+    "description": "A remotely controlled car built using NodeMCU and ultrasonic sensors, operated via a web interface accessible through IP.",
+    "skills": ["Arduino", "NodeMCU"],
+    "link": "https://github.com/pabasara404/Remote-Control-Car"
+  }
+]

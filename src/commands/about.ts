@@ -1,0 +1,3 @@
+export default function about() {
+    return `---------------------------------------------------------------------------------------------\nI’m an AI and Software Engineer at Axiata Digital Labs, Colombo, Sri Lanka. I specialize in building intelligent backend systems and scalable web applications using Python (Flask) and Java (Spring Boot), integrating AI agents and Model Context Protocol (MCP) servers into production environments. I hold double bachelor’s degrees — in Information Technology from UCSC and in Engineering Technology (Mechatronics) from the University of Sri Jayewardenepura — bridging hardware insight with advanced software design\n.---------------------------------------------------------------------------------------------`;
+}

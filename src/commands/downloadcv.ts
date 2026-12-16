@@ -1,5 +1,5 @@
 export default function downloadcv() {
-    const fileUrl = "/Pabasara_Sewwandi_Kurera_CV.pdf";
+    const fileUrl = "/Pabasara_Software_Engineer_CV.pdf";
 
     const link = document.createElement("a");
     link.href = fileUrl;

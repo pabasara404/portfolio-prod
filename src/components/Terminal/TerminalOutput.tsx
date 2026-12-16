@@ -4,7 +4,7 @@ interface Props {
     animate?: boolean;
 }
 
-const TerminalOutput = ({ text, animate = true }: Props) => {
+const TerminalOutput = ({ text }: Props) => {
     const parts = text.split(/(https?:\/\/[^\s]+)/g); // Split URLs
     return (
         <div className="whitespace-pre-wrap">

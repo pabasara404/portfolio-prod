@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
+/* Body stays neutral: the desktop and the terminal each style their own root. */
 body {
-    @apply bg-black text-green-400 font-mono font-medium;
+    margin: 0;
 }
 
 /* Blinking cursor animation */

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 interface TerminalInputProps {
     onCommand: (input: string) => void;
-    inputRef?: React.RefObject<HTMLInputElement>;
+    inputRef?: React.RefObject<HTMLInputElement | null>;
     history: string[];
     commands: string[];
 }

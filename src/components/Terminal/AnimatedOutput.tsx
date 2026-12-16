@@ -33,7 +33,7 @@ const AnimatedOutput = ({ text, speed = 20, onDone }: Props) => {
 
     // Parse text for both regular URLs and custom link format [text](url)
     const parseLinks = (text: string) => {
-        const parts: (string | JSX.Element)[] = [];
+        const parts: (string | React.JSX.Element)[] = [];
         let lastIndex = 0;
 
         // Match both [text](url) format and regular URLs

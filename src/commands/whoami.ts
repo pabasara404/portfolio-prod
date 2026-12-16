@@ -1,3 +1,3 @@
-export default function whoami(args: string[], username?: string) {
+export default function whoami(_args: string[], username?: string) {
     return username || "guest";
 }

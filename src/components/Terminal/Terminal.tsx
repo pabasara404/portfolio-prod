@@ -31,7 +31,7 @@ const Terminal = () => {
 
 
     const shouldAnimate = !storedName;
-    const { displayedLines, isDone, currentLineIndex } = useTypeAnimation(
+    const { displayedLines, isDone } = useTypeAnimation(
         shouldAnimate ? bootLines : [],
         400,
         2
@@ -123,7 +123,7 @@ Nice try though 😉`;
 
     return (
         <div
-            className="flex flex-col h-screen bg-black text-green-400 font-mono"
+            className="flex flex-col h-screen bg-black text-green-400 font-mono font-medium"
             onClick={() => inputRef.current?.focus()}
             style={{ cursor: 'text' }}
         >

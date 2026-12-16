@@ -15,7 +15,7 @@ const TerminalOutput = ({ text }: Props) => {
                         href={part}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-green-400 underline"
+                        className="text-[#C4B5FD] underline"
                     >
                         {part}
                     </a>

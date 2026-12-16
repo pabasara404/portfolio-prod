@@ -20,9 +20,9 @@ function App() {
         <Terminal />
         <button
           onClick={() => { window.location.hash = ""; }}
-          className="fixed top-3 right-3 z-50 rounded-md border border-green-700 bg-black/80 px-3 py-1 text-xs text-green-400 hover:bg-green-900/40"
+          className="fixed top-2.5 right-3 z-50 rounded-lg border border-[#2E2A4F] bg-[#12101F] px-3 py-1.5 font-mono text-xs text-[#C4B5FD] hover:bg-[#2E2A4F] hover:text-white"
         >
-          ← back to desktop
+          ← <span className="hidden sm:inline">back to </span>desktop
         </button>
       </div>
     );

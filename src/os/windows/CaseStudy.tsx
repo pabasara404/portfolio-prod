@@ -2,7 +2,7 @@ import type { Project } from "../data";
 
 export default function CaseStudy({ project }: { project: Project }) {
   return (
-    <div style={{ padding: "22px 26px 26px", display: "flex", flexDirection: "column", gap: 14, maxHeight: 560, overflowY: "auto" }}>
+    <div className="os-scroll" style={{ padding: "22px 26px 26px", display: "flex", flexDirection: "column", gap: 14, maxHeight: 560, overflowY: "auto" }}>
       <div>
         <div className="os-mono" style={{ fontSize: 12, color: "#6D28D9" }}>{project.where}</div>
         <h2 className="os-display" style={{ margin: "4px 0 0", font: "700 28px/1.1 'Space Grotesk', sans-serif", letterSpacing: "-0.02em" }}>

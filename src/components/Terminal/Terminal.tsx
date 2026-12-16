@@ -41,7 +41,7 @@ const Terminal = () => {
         storedName ? [
             `${KITTY_ART}`,
             `Welcome back, ${storedName}!`,
-            `${storedName}@portfolio:~$ Available commands are help, experience, about, clear, education, skills, projects. Type 'help' to get help.`,
+            `${storedName}@pabasaraOS:~$ Available commands are help, experience, about, clear, education, skills, projects. Type 'help' to get help.`,
         ] : []
     );
     const terminalRef = useRef<HTMLDivElement>(null);
@@ -60,7 +60,7 @@ const Terminal = () => {
 
     const handleCommand = (input: string) => {
         if (FORK_BOMBS.has(input.trim())) {
-            const prompt = `${username}@portfolio:~$ ${input}`;
+            const prompt = `${username}@pabasaraOS:~$ ${input}`;
             setHistory((prev) => [...prev, prompt, forkbomb()]);
             return;
         }
@@ -74,7 +74,7 @@ const Terminal = () => {
                 `> ${name}`,
                 `${KITTY_ART}`,
                 `Welcome, ${name}!`,
-                `${name}@portfolio:~$ Available commands are help, experience, about, clear, education, skills, projects. Type 'help' to get started.`,
+                `${name}@pabasaraOS:~$ Available commands are help, experience, about, clear, education, skills, projects. Type 'help' to get started.`,
             ]);
 
             setUsername(name);
@@ -117,21 +117,29 @@ Nice try though 😉`;
             return;
         }
 
-        const prompt = `${username}@portfolio:~$ ${input}`;
+        const prompt = `${username}@pabasaraOS:~$ ${input}`;
         setHistory((prev) => [...prev, prompt, output]);
     };
 
     return (
         <div
-            className="flex flex-col h-screen bg-black text-green-400 font-mono font-medium"
+            className="term-violet flex flex-col h-screen bg-[#12101F] text-[#E9E6FF] font-medium"
             onClick={() => inputRef.current?.focus()}
             style={{ cursor: 'text' }}
         >
 
             {/* ===== HEADER / NAVBAR ===== */}
-            <div className="text-center py-1 border-b border-green-600 select-none">
-                <span className="text-green-500 text-lg font-bold">Pabasara Kurera</span><br />
-                <span className="text-green-400 text-sm opacity-70">Full Stack Engineer (AI / Backend Focus)</span>
+            <div className="relative flex items-center justify-start sm:justify-center px-4 pr-28 sm:pr-4 py-2.5 bg-[#1C1930] border-b border-[#2E2A4F] select-none">
+                <div className="absolute left-4 hidden sm:flex gap-2" aria-hidden="true">
+                    <span className="w-3 h-3 rounded-full bg-[#A78BFA]" />
+                    <span className="w-3 h-3 rounded-full bg-[#C4B5FD]" />
+                    <span className="w-3 h-3 rounded-full bg-[#DDD6FE]" />
+                </div>
+                <div className="text-left sm:text-center leading-tight">
+                    <span className="text-[#E9E6FF] text-sm font-bold">Pabasara Kurera</span>
+                    <span className="hidden sm:inline text-[#9C97C4] text-sm"> · guest@pabasaraOS: ~</span><br />
+                    <span className="text-[#C4B5FD] text-xs">AI Engineer · agentic AI, MCP, RAG</span>
+                </div>
             </div>
 
             {/* ===== TERMINAL BODY ===== */}
@@ -157,7 +165,7 @@ Nice try though 😉`;
                 {/* Input area */}
                 {isAskingName ? (
                     <div className="flex">
-                        <span className="text-green-500 mr-2">&gt;</span>
+                        <span className="text-[#C4B5FD] mr-2">&gt;</span>
                         <TerminalInput
                             onCommand={handleCommand}
                             inputRef={inputRef}
@@ -185,8 +193,7 @@ Nice try though 😉`;
             )}
 
             {/* ===== FOOTER ===== */}
-            <div className="text-center py-1 border-t border-green-600 select-none">
-            </div>
+            <div className="h-1 bg-gradient-to-r from-[#6D28D9] via-[#A78BFA] to-[#6D28D9] opacity-60 select-none" />
         </div>
     );
 };

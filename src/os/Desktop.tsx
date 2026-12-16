@@ -45,6 +45,18 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
   const [wins, setWins] = useState(INITIAL);
   const [order, setOrder] = useState<WinId[]>(["proj", "about", "term", "chat"]);
   const [project, setProject] = useState<Project>(PROJECTS[0]);
+  const [maxed, setMaxed] = useState<WinId | null>(null);
+
+  // A maximised window fills the screen between the menubar and the dock.
+  // The stage is scaled, so convert screen pixels into stage coordinates.
+  const offX = (vp.w - 1440 * scale) / 2;
+  const offY = (vp.h - 900 * scale) / 2;
+  const maxRect = {
+    x: (12 - offX) / scale,
+    y: (46 - offY) / scale,
+    w: (vp.w - 24) / scale,
+    h: Math.max(200, vp.h - 46 - 112) / scale,
+  };
 
   const focus = (id: WinId) => setOrder((o) => (o[o.length - 1] === id ? o : [...o.filter((x) => x !== id), id]));
   const patch = (id: WinId, p: Partial<WinState>) => setWins((w) => ({ ...w, [id]: { ...w[id], ...p } }));
@@ -53,7 +65,14 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
     focus(id);
     if (compact) requestAnimationFrame(() => document.getElementById(`win-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
-  const close = (id: WinId) => patch(id, { open: false });
+  const close = (id: WinId) => {
+    patch(id, { open: false });
+    if (maxed === id) setMaxed(null);
+  };
+  const toggleMax = (id: WinId) => {
+    setMaxed((m) => (m === id ? null : id));
+    focus(id);
+  };
 
   const openProject = (p: Project) => {
     setProject(p);
@@ -92,6 +111,8 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
           onFocus={() => focus(id)}
           onClose={() => close(id)}
           onMove={(x, y) => patch(id, { x, y })}
+          maximized={!compact && maxed === id ? maxRect : null}
+          onToggleMax={() => toggleMax(id)}
         >
           {c.body}
         </Window>

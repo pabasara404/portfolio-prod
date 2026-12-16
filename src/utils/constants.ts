@@ -1,4 +1,4 @@
-export const TERMINAL_PROMPT = "user@portfolio:~$";
+export const TERMINAL_PROMPT = "user@pabasaraOS:~$";
 export const ERROR_ART=`
 ▐▓█▀▀▀▀▀▀▀▀▀█▓▌░▄▄▄▄▄░
 ▐▓█░░▀░░▀▄░░█▓▌░█▄▄▄█░

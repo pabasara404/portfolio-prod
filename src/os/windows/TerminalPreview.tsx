@@ -49,6 +49,7 @@ export default function TerminalPreview({ onFullscreen }: { onFullscreen: () => 
   return (
     <div
       ref={body}
+      className="os-scroll"
       onClick={() => inputRef.current?.focus()}
       style={{ padding: "18px 20px 22px", font: "14px/1.7 'JetBrains Mono', monospace", display: "flex", flexDirection: "column", maxHeight: 330, overflowY: "auto", cursor: "text" }}
     >

@@ -42,8 +42,8 @@ export default function Chat() {
   };
 
   return (
-    <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10, fontSize: 14, lineHeight: 1.5 }}>
-      <div ref={list} aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: 10, maxHeight: 220, overflowY: "auto" }}>
+    <div className="os-fill" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10, fontSize: 14, lineHeight: 1.5 }}>
+      <div ref={list} className="os-scroll os-grow" aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: 10, maxHeight: 220, overflowY: "auto" }}>
         {msgs.map((m, i) => <div key={i} className={`os-msg ${m.me ? "me" : "bot"}`}>{m.t}</div>)}
         {typing && <div className="os-msg bot os-typing" aria-label="typing"><span /><span /><span /></div>}
       </div>

@@ -55,7 +55,7 @@ const AnimatedOutput = ({ text, speed = 20, onDone }: Props) => {
                         href={match[2]}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-green-400 underline hover:text-green-300"
+                        className="text-[#C4B5FD] underline decoration-[#6D28D9] underline-offset-2 hover:text-white"
                     >
                         {match[1]}
                     </a>
@@ -68,7 +68,7 @@ const AnimatedOutput = ({ text, speed = 20, onDone }: Props) => {
                         href={match[3]}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-green-400 underline hover:text-green-300"
+                        className="text-[#C4B5FD] underline decoration-[#6D28D9] underline-offset-2 hover:text-white"
                     >
                         {match[3]}
                     </a>

@@ -77,6 +77,8 @@ export default function Window({
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        // Clicking the lights keeps focus where it was (e.g. the terminal prompt).
+        onMouseDown={(e) => { if ((e.target as HTMLElement).closest("button")) e.preventDefault(); }}
       >
         <button className="os-dot" style={{ background: "#A78BFA" }} onClick={onClose} aria-label={`Close ${title}`}>
           <span>×</span>

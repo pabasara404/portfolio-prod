@@ -5,13 +5,15 @@ interface TerminalInputProps {
     inputRef?: React.RefObject<HTMLInputElement | null>;
     history: string[];
     commands: string[];
+    autoFocus?: boolean;
 }
 
 const TerminalInput = ({
                            onCommand,
                            inputRef,
                            history,
-                           commands
+                           commands,
+                           autoFocus = true
                        }: TerminalInputProps) => {
     const internalRef = useRef<HTMLInputElement>(null);
     const ref = inputRef || internalRef;
@@ -22,7 +24,8 @@ const TerminalInput = ({
     const [tabIndex, setTabIndex] = useState(0);
 
     useEffect(() => {
-        ref.current?.focus();
+        if (autoFocus) ref.current?.focus({ preventScroll: true });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -108,7 +111,6 @@ const TerminalInput = ({
                 }}
                 onKeyDown={handleKeyDown}
                 className="absolute opacity-0 pointer-events-none"
-                autoFocus
             />
         </div>
     );

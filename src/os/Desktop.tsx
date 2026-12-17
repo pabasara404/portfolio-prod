@@ -8,7 +8,7 @@ import Projects from "./windows/Projects";
 import CaseStudy from "./windows/CaseStudy";
 import Chat from "./windows/Chat";
 import Contact from "./windows/Contact";
-import TerminalPreview from "./windows/TerminalPreview";
+import Terminal from "../components/Terminal/Terminal";
 import { PROJECTS, type Project } from "./data";
 
 type WinId = "about" | "term" | "proj" | "chat" | "case" | "contact";
@@ -37,7 +37,7 @@ function useViewport() {
   return vp;
 }
 
-export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void }) {
+export default function Desktop() {
   const vp = useViewport();
   const compact = vp.w < 900 || vp.h < 560;
   const scale = Math.min(vp.w / 1440, vp.h / 900);
@@ -45,7 +45,8 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
   const [wins, setWins] = useState(INITIAL);
   const [order, setOrder] = useState<WinId[]>(["proj", "about", "term", "chat"]);
   const [project, setProject] = useState<Project>(PROJECTS[0]);
-  const [maxed, setMaxed] = useState<WinId | null>(null);
+  // Visiting /#terminal opens straight into a maximised terminal.
+  const [maxed, setMaxed] = useState<WinId | null>(() => (window.location.hash === "#terminal" ? "term" : null));
 
   // A maximised window fills the screen between the menubar and the dock.
   // The stage is scaled, so convert screen pixels into stage coordinates.
@@ -73,6 +74,10 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
     setMaxed((m) => (m === id ? null : id));
     focus(id);
   };
+  const openTerminal = () => {
+    open("term");
+    if (!compact) setMaxed("term");
+  };
 
   const openProject = (p: Project) => {
     setProject(p);
@@ -81,7 +86,7 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
 
   const contents: Record<WinId, { title: string; dark?: boolean; delay: number; body: ReactNode }> = {
     about: { title: "about_me.md", delay: 0, body: <About onSayHi={() => open("contact")} /> },
-    term: { title: "guest@pabasaraOS: ~", dark: true, delay: 0.1, body: <TerminalPreview onFullscreen={onFullTerminal} /> },
+    term: { title: "guest@pabasaraOS: ~", dark: true, delay: 0.1, body: <div className="os-term-body"><Terminal embedded autoFocus={!compact} /></div> },
     proj: { title: "~/projects", delay: 0.2, body: <Projects onOpen={openProject} /> },
     chat: { title: "ask-my-agent.app", delay: 0.3, body: <Chat /> },
     case: { title: `~/projects/${project.id}.md`, delay: 0, body: <CaseStudy key={project.id} project={project} /> },
@@ -140,7 +145,7 @@ export default function Desktop({ onFullTerminal }: { onFullTerminal: () => void
   );
 
   const menubar = (
-    <MenuBar onAbout={() => open("about")} onProjects={() => open("proj")} onContact={() => open("contact")} onTerminal={onFullTerminal} />
+    <MenuBar onAbout={() => open("about")} onProjects={() => open("proj")} onContact={() => open("contact")} onTerminal={openTerminal} />
   );
 
   if (compact) {

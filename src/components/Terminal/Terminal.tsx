@@ -10,7 +10,14 @@ import MobileCommandBar from "./MobileCommandBar";
 import { isMobile } from "../../utils/isMobile";
 import forkbomb from "../../commands/forkbomb.ts";
 
-const Terminal = () => {
+interface TerminalProps {
+    /** Render inside a desktop window instead of full screen. */
+    embedded?: boolean;
+    /** Focus the prompt on load (off on phones so the keyboard stays closed). */
+    autoFocus?: boolean;
+}
+
+const Terminal = ({ embedded = false, autoFocus = true }: TerminalProps) => {
     const bootLines = [
         "Initializing portfolio system...",
         "Loading kernel modules...",
@@ -52,11 +59,18 @@ const Terminal = () => {
         }
     }, [isDone, shouldAnimate]);
 
+    // Keep the newest output in view while text types out.
     useEffect(() => {
-        if (terminalRef.current) {
-            terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
-        }
-    }, [displayedLines, history, isDone]);
+        const el = terminalRef.current;
+        if (!el) return;
+        const toBottom = () => { el.scrollTop = el.scrollHeight; };
+        toBottom();
+        const obs = new MutationObserver(toBottom);
+        obs.observe(el, { childList: true, subtree: true, characterData: true });
+        return () => obs.disconnect();
+    }, []);
+
+    const focusInput = () => inputRef.current?.focus({ preventScroll: true });
 
     const handleCommand = (input: string) => {
         if (FORK_BOMBS.has(input.trim())) {
@@ -123,13 +137,13 @@ Nice try though 😉`;
 
     return (
         <div
-            className="term-violet flex flex-col h-screen bg-[#12101F] text-[#E9E6FF] font-medium"
-            onClick={() => inputRef.current?.focus()}
+            className={`term-violet flex flex-col ${embedded ? "h-full text-sm" : "h-screen"} bg-[#12101F] text-[#E9E6FF] font-medium`}
+            onClick={focusInput}
             style={{ cursor: 'text' }}
         >
 
             {/* ===== HEADER / NAVBAR ===== */}
-            <div className="relative flex items-center justify-start sm:justify-center px-4 pr-28 sm:pr-4 py-2.5 bg-[#1C1930] border-b border-[#2E2A4F] select-none">
+            {!embedded && <div className="relative flex items-center justify-start sm:justify-center px-4 pr-28 sm:pr-4 py-2.5 bg-[#1C1930] border-b border-[#2E2A4F] select-none">
                 <div className="absolute left-4 hidden sm:flex gap-2" aria-hidden="true">
                     <span className="w-3 h-3 rounded-full bg-[#A78BFA]" />
                     <span className="w-3 h-3 rounded-full bg-[#C4B5FD]" />
@@ -140,13 +154,13 @@ Nice try though 😉`;
                     <span className="hidden sm:inline text-[#9C97C4] text-sm"> · guest@pabasaraOS: ~</span><br />
                     <span className="text-[#C4B5FD] text-xs">AI Engineer · agentic AI, MCP, RAG</span>
                 </div>
-            </div>
+            </div>}
 
             {/* ===== TERMINAL BODY ===== */}
             <div
                 ref={terminalRef}
-                className="flex-1 p-4 overflow-y-auto"
-                onClick={() => inputRef.current?.focus()}
+                className="flex-1 min-h-0 p-4 overflow-y-auto"
+                onClick={focusInput}
                 style={{ cursor: 'text' }}
             >
                 {/* Boot sequence */}
@@ -171,6 +185,7 @@ Nice try though 😉`;
                             inputRef={inputRef}
                             history={history}
                             commands={Object.keys(commands)}
+                            autoFocus={autoFocus}
                         />
                     </div>
                 ) : username ? (
@@ -181,6 +196,7 @@ Nice try though 😉`;
                             inputRef={inputRef}
                             history={history}
                             commands={Object.keys(commands)}
+                            autoFocus={autoFocus}
                         />
                     </div>
                 ) : null}
@@ -193,7 +209,7 @@ Nice try though 😉`;
             )}
 
             {/* ===== FOOTER ===== */}
-            <div className="h-1 bg-gradient-to-r from-[#6D28D9] via-[#A78BFA] to-[#6D28D9] opacity-60 select-none" />
+            {!embedded && <div className="h-1 bg-gradient-to-r from-[#6D28D9] via-[#A78BFA] to-[#6D28D9] opacity-60 select-none" />}
         </div>
     );
 };

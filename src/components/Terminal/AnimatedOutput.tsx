@@ -24,12 +24,6 @@ const AnimatedOutput = ({ text, speed = 20, onDone }: Props) => {
         return () => clearInterval(interval);
     }, [text, speed, onDone]);
 
-    // Auto-scroll as text is being typed
-    useEffect(() => {
-        if (elementRef.current) {
-            elementRef.current.scrollIntoView({ behavior: "smooth", block: "end" });
-        }
-    }, [displayedText]);
 
     // Parse text for both regular URLs and custom link format [text](url)
     const parseLinks = (text: string) => {

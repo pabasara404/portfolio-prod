@@ -85,6 +85,11 @@ button.os-dot span { opacity: 0; font-size: 9px; line-height: 1; color: #2E1065;
 .os-caret { animation: os-blink 1s steps(1) infinite; }
 .os-term-input { background: transparent; border: 0; outline: none; color: #E9E6FF; font: inherit; flex: 1; min-width: 0; caret-color: #C4B5FD; }
 .os-term-out { white-space: pre-wrap; word-break: break-word; color: #E9E6FF; }
+/* the real terminal, embedded in its window */
+.os-term-body { height: 330px; }
+.os-root.compact .os-term-body { height: 440px; }
+.os-win.max .os-term-body { height: 100%; }
+.os-term-body .term-violet { background-image: none; }
 
 /* chat */
 .os-msg { max-width: 85%; padding: 10px 14px; animation: os-open .3s ease-out both; }
@@ -149,3 +154,4 @@ button.os-dot span { opacity: 0; font-size: 9px; line-height: 1; color: #2E1065;
 .os-win.max .os-grow { flex: 1; min-height: 0; }
 .os-win.max .os-proj-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; align-content: start; }
 .os-win.max:not(.dark) { background: #FDFCFF; }
+.os-root .os-term-body a { color: #C4B5FD; }
